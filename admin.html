@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Black Crest Studio — Catalog Manager</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#08070a" />
+<link rel="icon" href="assets/img/logo.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css?v=6" />
+<link rel="stylesheet" href="assets/css/admin.css?v=5" />
+</head>
+<body class="admin-body">
+
+<!-- ============ LOCK ============ -->
+<div class="lock" id="lock">
+  <div class="lock-card">
+    <img src="assets/img/logo.jpg" alt="Black Crest" />
+    <h1>Black Crest Studio</h1>
+    <p>Enter your device PIN</p>
+    <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pin-pad" id="pinPad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="ghost" data-k="forgot">Reset</button>
+      <button data-k="0">0</button>
+      <button class="ghost" data-k="del">&#9003;</button>
+    </div>
+    <small class="lock-note" id="lockNote">Default PIN is 1234. Change it in Settings.</small>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="admin" id="app" hidden>
+
+  <header class="a-top">
+    <div class="a-top-in">
+      <a class="a-brand" href="index.html">
+        <img src="assets/img/logo.jpg" alt="" />
+        <span><b>STUDIO</b><i>Catalog Manager</i></span>
+      </a>
+      <div class="a-top-act">
+        <button class="a-icon" id="toolsBtn" aria-label="Tools">
+          <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 11-4 0v-.1A1.6 1.6 0 008 19.4a1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 110-4h.1A1.6 1.6 0 004.6 8a1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.6 1.6 0 001.8.3H9a1.6 1.6 0 001-1.5V2a2 2 0 114 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8V9a1.6 1.6 0 001.5 1H21a2 2 0 110 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg>
+        </button>
+        <a class="a-icon" href="index.html" aria-label="View shop" title="View shop">
+          <svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="a-shell">
+
+    <!-- stats -->
+    <section class="a-stats" id="aStats"></section>
+
+    <!-- unsaved / storage note -->
+    <div class="a-note" id="srcNote"></div>
+
+    <!-- toolbar -->
+    <section class="a-tools">
+      <div class="a-search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="search" id="aSearch" placeholder="Search product name..." autocomplete="off" />
+      </div>
+      <div class="a-chips" id="aCats"></div>
+      <div class="a-row">
+        <select id="aSort" class="a-sel" aria-label="Sort">
+          <option value="name">Name A &rarr; Z</option>
+          <option value="low">Price: low first</option>
+          <option value="high">Price: high first</option>
+          <option value="sale">On sale first</option>
+          <option value="out">Sold out first</option>
+        </select>
+        <button class="a-btn ghost sm" id="bulkBtn">
+          <svg viewBox="0 0 24 24"><path d="M20 12H4M12 4v16"/></svg> Bulk
+        </button>
+      </div>
+    </section>
+
+    <!-- list -->
+    <section class="a-list" id="aList"></section>
+    <div class="a-empty" id="aEmpty" hidden>No product matches that search.</div>
+
+    <footer class="a-foot">
+      <span>Black Crest Studio</span>
+      <span>Built by <b>FAHAD TOGOR</b></span>
+    </footer>
+  </div>
+
+  <button class="fab" id="addBtn" aria-label="Add product">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+</div>
+
+<!-- ============ EDITOR SHEET ============ -->
+<div class="sheet" id="editSheet" aria-hidden="true">
+  <div class="sheet-card">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2 id="edTitle">Edit product</h2>
+      <button class="a-icon" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body" id="edBody"></div>
+    <div class="sheet-foot">
+      <button class="a-btn danger" id="edDelete">Delete</button>
+      <button class="a-btn gold grow" id="edSave">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BULK SHEET ============ -->
+<div class="sheet" id="bulkSheet" aria-hidden="true">
+  <div class="sheet-card">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2>Bulk discount</h2>
+      <button class="a-icon" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+      <label class="a-lab">Apply to</label>
+      <select id="bulkCat" class="a-sel wide"></select>
+
+      <label class="a-lab">Discount</label>
+      <div class="pct-row" id="bulkPct">
+        <button data-p="10">10%</button><button data-p="15">15%</button>
+        <button data-p="20">20%</button><button data-p="25">25%</button>
+        <button data-p="30">30%</button><button data-p="40">40%</button>
+      </div>
+      <p class="a-hint" id="bulkPreview">Pick a discount to preview.</p>
+    </div>
+    <div class="sheet-foot">
+      <button class="a-btn ghost grow" id="bulkClear">Clear discounts</button>
+      <button class="a-btn gold grow" id="bulkApply" disabled>Apply</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOOLS SHEET ============ -->
+<div class="sheet" id="toolsSheet" aria-hidden="true">
+  <div class="sheet-card">
+    <div class="sheet-grip"></div>
+    <div class="sheet-head">
+      <h2>Settings &amp; backup</h2>
+      <button class="a-icon" data-sheet-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sheet-body">
+
+      <h3 class="a-h3">Publish to the live site</h3>
+      <p class="a-hint">Edits are saved on <b>this device only</b>. To show them to customers, export the catalog and replace <code>assets/data/catalog.json</code> on the server.</p>
+      <div class="a-grid2">
+        <button class="a-btn ghost" id="copyJson"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg> Copy JSON</button>
+        <button class="a-btn ghost" id="downloadJson"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg> Download</button>
+        <button class="a-btn ghost" id="shareJson" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4M5 21h14"/></svg> Share</button>
+        <label class="a-btn ghost file">
+          <svg viewBox="0 0 24 24"><path d="M12 21V9M7 13l5-5 5 5M5 3h14"/></svg> Import
+          <input type="file" id="importJson" accept="application/json,.json" />
+        </label>
+      </div>
+
+      <h3 class="a-h3">Device PIN</h3>
+      <div class="a-grid2">
+        <input class="a-in" id="newPin" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN" />
+        <button class="a-btn ghost" id="savePin">Update PIN</button>
+      </div>
+      <p class="a-hint">The PIN only keeps this page shut on a shared phone. It is stored in the browser, so it is not real security &mdash; that needs a server.</p>
+
+      <h3 class="a-h3">Danger zone</h3>
+      <button class="a-btn danger wide" id="resetCat">Reset to the shipped catalog</button>
+      <p class="a-hint">Removes every local change and restores the original 28 products.</p>
+
+      <div class="a-credit">
+        Black Crest Studio &mdash; built by <b>FAHAD TOGOR</b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet-scrim" id="sheetScrim"></div>
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="assets/js/data.js?v=5"></script>
+<script src="assets/js/admin.js?v=5"></script>
+</body>
+</html>
